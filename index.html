@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Sevgililer Günü Hediyesi 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh); }
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      width: 340px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      z-index: 10;
+    }
+
+    h1 { color: #e63946; }
+
+    p {
+      font-size: 18px;
+      margin: 20px 0;
+      color: #333;
+    }
+
+    button {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yes {
+      background: #e63946;
+      color: white;
+    }
+
+    #no {
+      background: #ddd;
+      position: relative;
+    }
+
+    .hidden { display: none; }
+
+    .kiss {
+      font-size: 40px;
+      animation: kissPop 1s infinite alternate;
+    }
+
+    @keyframes kissPop {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎵 Music (plays after click) -->
+  <audio id="bgMusic" loop>
+    <source src="gokhan-turkmen-ask.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1> 🥰 Aşkım Benim Ümitcimmm 🥰 </h1>
+
+    <p id="question">
+      Benimle bu Sevgililer Günü’nü geçirir misin? 💕
+    </p>
+
+    <button id="yes" onclick="sayYes()">Tabiiki Evet 💖</button>
+    <button id="no" onmouseover="moveNo()">Evet 🙈</button>
+
+    <div id="answer" class="hidden">
+      <p>
+        Çok mutluyum aşkımmm! 💘  
+        Bu da sana öpücük attım 💋
+      </p>
+      <div class="kiss">💋💋💋</div>
+      <p>Seni seviyorum 😘</p>
+      <p style="font-size:14px;color:#777;">🎶 Gökhan Türkmen – Aşk</p>
+    </div>
+  </div>
+
+  <script>
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.4;
+
+    function sayYes() {
+      document.getElementById("question").classList.add("hidden");
+      document.getElementById("yes").classList.add("hidden");
+      document.getElementById("no").classList.add("hidden");
+      document.getElementById("answer").classList.remove("hidden");
+
+      music.play(); // 🎶 START MUSIC
+    }
+
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
